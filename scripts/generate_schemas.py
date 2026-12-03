@@ -66,12 +66,17 @@ def fetch_models(base_url, key):
     return {m["name"]: m for m in data if isinstance(m, dict) and m.get("name")}
 
 
+# unit_type values that read badly as-is in a node's help text
+UNIT_LABELS = {"100_characters": "started 100 characters of text"}
+
+
 def pricing_text(m):
     if not m:
         return ""
     unit = m.get("credits_per_unit")
     if unit:
-        text = "Pricing: %s credits per %s" % (unit, m.get("unit_type") or "unit")
+        unit_type = m.get("unit_type") or "unit"
+        text = "Pricing: %s credits per %s" % (unit, UNIT_LABELS.get(unit_type, unit_type.replace("_", " ")))
         floor = m.get("min_billable_seconds")
         if floor:
             text += " (%ss minimum)" % floor

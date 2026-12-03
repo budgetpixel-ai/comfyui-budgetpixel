@@ -1,7 +1,8 @@
-"""Hand-written utility nodes: account/credits, pre-flight cost, media upload."""
+"""Hand-written utility nodes: account/credits, pre-flight cost, media upload, voices."""
 
 import json
 import time
+from urllib.parse import urlencode
 
 from .client import Client
 from .media import image_batch_to_api_values
@@ -100,8 +101,83 @@ class BudgetPixelUploadImage:
         return ("\n".join(values),)
 
 
+class BudgetPixelVoices:
+    """Finds a voice_id for the speech nodes (GET /v1/voices, free)."""
+
+    GENDERS = ["any", "female", "male"]
+    AGES = ["any", "teenager", "adult", "middle-aged", "senior"]
+    USE_CASES = ["any", "AudioBook", "Dubbing", "General", "CustomerService", "RolePlay", "Education",
+                 "Radio", "Live Streaming", "Conversational", "AI Assistants", "Advertisement"]
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "language": ("STRING", {
+                    "default": "English",
+                    "tooltip": "The voice's native language, which is its accent, as a name or code "
+                               "(English, es, pt-BR, Hindi). Every voice reads any of 120 languages. Empty = any.",
+                }),
+                "gender": (cls.GENDERS, {"default": "any"}),
+                "age": (cls.AGES, {"default": "any"}),
+                "use_case": (cls.USE_CASES, {"default": "any", "tooltip": "What the voice is made for."}),
+                "words": ("STRING", {
+                    "default": "",
+                    "tooltip": "Words that must all match the voice's name, description or use, e.g. 'warm narrator'.",
+                }),
+                "pick": ("INT", {"default": 1, "min": 1, "max": 200, "tooltip": "Which match to output as voice_id (1 = the first)."}),
+            }
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("voice_id", "voices")
+    FUNCTION = "search"
+    CATEGORY = "BudgetPixel/Audio"
+    DESCRIPTION = (
+        "Finds a voice for Seed TTS 3.0 (GET /v1/voices, free): about 1,800 voices, each reading any of 120 "
+        "languages with the accent of its own native language. Connect voice_id to the speech node's voice_id; "
+        "voices lists the matches with links to short samples."
+    )
+
+    def search(self, language, gender, age, use_case, words, pick):
+        params = {"limit": min(200, max(20, pick))}
+        if language.strip():
+            params["language"] = language.strip()
+        if gender != "any":
+            params["gender"] = gender
+        if age != "any":
+            params["age"] = age
+        if use_case != "any":
+            params["use_case"] = use_case
+        if words.strip():
+            params["q"] = words.strip()
+        body = Client().get_json("/voices?" + urlencode(params))
+        voices = body.get("voices") or []
+        if not voices:
+            raise ValueError(
+                "No voice matches all of that. Clear a filter or use fewer words "
+                "(every voice reads any language, so language only picks the accent)."
+            )
+        if pick > len(voices):
+            raise ValueError("Only %d voice(s) match; set pick between 1 and %d." % (len(voices), len(voices)))
+        chosen = voices[pick - 1]
+        lines = []
+        for i, v in enumerate(voices, 1):
+            uses = ", ".join(v.get("use_cases") or [])
+            lines.append("%d. %s (%s) · %s accent · %s, %s%s%s" % (
+                i, v.get("name"), v.get("voice_id"), v.get("language"), v.get("gender"), v.get("age"),
+                " · for " + uses if uses else "",
+                " · sample: " + v["sample_url"] if v.get("sample_url") else "",
+            ))
+        text = "%s voice(s) match; using #%d, %s (%s).\n%s" % (
+            body.get("total", len(voices)), pick, chosen.get("name"), chosen.get("voice_id"), "\n".join(lines))
+        print("[BudgetPixel] voice: %s (%s)" % (chosen.get("name"), chosen.get("voice_id")))
+        return (chosen["voice_id"], text)
+
+
 UTILITY_NODES = {
     "BudgetPixelCredits": ("BudgetPixel Credits", BudgetPixelCredits),
     "BudgetPixelCostEstimate": ("BudgetPixel Cost Estimate", BudgetPixelCostEstimate),
     "BudgetPixelUploadImage": ("BudgetPixel Upload Image", BudgetPixelUploadImage),
+    "BudgetPixelVoices": ("BudgetPixel Voices", BudgetPixelVoices),
 }

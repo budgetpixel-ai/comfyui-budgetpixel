@@ -1,0 +1,71 @@
+{
+  "id": "seed-tts-3.0",
+  "kind": "audio",
+  "path": "/audios/seed-tts-3.0",
+  "poll_path": "/audios/{id}",
+  "title": "Seed TTS 3.0",
+  "category": "Speech",
+  "summary": "Generate speech with Seed TTS 3.0",
+  "description": "Seed TTS 3.0 by ByteDance: natural speech from text in about 1,800 voices (GET /v1/voices), each of which reads any of 120 languages with the accent of its own native language. Audio tags in the text, such as [excited], [whispering], [laughs] or [sighs], shape the delivery, and an optional direction sets its tone. Up to 10,000 characters per request. MP3 output. Priced per started 100 characters of text (a Chinese character counts as 2; tags count); POST /v1/cost quotes the exact price.",
+  "pricing_text": "Pricing: 3 credits per started 100 characters of text.",
+  "input": {
+    "properties": {
+      "instructions": {
+        "description": "Optional delivery direction, up to 300 characters, e.g. \"Warm and calm, like a bedtime story\".",
+        "type": "string"
+      },
+      "language": {
+        "default": "auto",
+        "description": "Language of the text: a code from GET /v1/voices `languages` (e.g. `en`, `es`, `hi`, `pt-BR`, `zh-CN-x-sichuan`), or `auto` to detect it. Setting it gives the most natural reading; a dialect code also sets the accent.",
+        "type": "string"
+      },
+      "pitch": {
+        "default": 0,
+        "description": "Pitch shift in semitones, -12 to 12.",
+        "maximum": 12,
+        "minimum": -12,
+        "type": "integer"
+      },
+      "sample_rate": {
+        "default": 24000,
+        "description": "MP3 sample rate in Hz.",
+        "enum": [
+          8000,
+          16000,
+          22050,
+          24000,
+          32000,
+          44100,
+          48000
+        ],
+        "type": "integer"
+      },
+      "speed": {
+        "default": 1,
+        "description": "Speaking rate, 0.5 to 2.0.",
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 2.0
+      },
+      "text": {
+        "description": "The text to read, up to 10,000 characters. Audio tags in square brackets ([excited], [whispering], [laughs], [sighs], …) shape the delivery and are billed as text.",
+        "type": "string"
+      },
+      "voice_id": {
+        "description": "A voice from [`GET /v1/voices`](/api-reference/speech/list-voices). Every voice reads any language; one native to your text's language sounds most natural.",
+        "type": "string"
+      },
+      "volume": {
+        "default": 1,
+        "description": "Loudness, 0.5 to 2.0.",
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 2.0
+      }
+    },
+    "required": [
+      "text",
+      "voice_id"
+    ]
+  }
+}
