@@ -178,6 +178,10 @@ def _widget_for_property(name, prop, required):
         cfg["multiline"] = True
         if "template" not in name:
             cfg["dynamicPrompts"] = True
+    elif name == "text":
+        # Text a speech model reads aloud: often long, and read literally, so no
+        # {a|b} dynamic prompts.
+        cfg["multiline"] = True
     return "STRING", cfg
 
 

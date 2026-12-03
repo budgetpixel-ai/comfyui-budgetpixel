@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from bpx.schema_to_node import KIND_CONFIG, build_input_types, build_node  # noqa: E402
+from bpx.util_nodes import UTILITY_NODES  # noqa: E402
 
 SCHEMAS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schemas")
 
@@ -61,6 +62,34 @@ def check_schema(schema):
                     "%s: media param %s became %r, want %s"
                     % (schema["id"], name, wtype, socket_for.get(media))
                 )
+    # Speech: the text read aloud is a multiline literal box, and the fractional
+    # ranges the API enforces are on the widgets.
+    if schema["id"] == "seed-tts-3.0":
+        text_cfg = input_types["required"]["text"][1]
+        if not text_cfg.get("multiline") or text_cfg.get("dynamicPrompts"):
+            problems.append("seed-tts-3.0: text should be multiline without dynamic prompts")
+        for name in ("speed", "volume"):
+            cfg = input_types["optional"][name][1]
+            if (cfg.get("min"), cfg.get("max")) != (0.5, 2.0):
+                problems.append("seed-tts-3.0: %s range %r-%r, want 0.5-2.0" % (name, cfg.get("min"), cfg.get("max")))
+    return problems
+
+
+def check_utility_nodes():
+    """Hand-written nodes must build offline with well-formed widgets too."""
+    problems = []
+    for key, (display, cls) in UTILITY_NODES.items():
+        for bucket, widgets in cls.INPUT_TYPES().items():
+            for name, (wtype, cfg) in widgets.items():
+                if isinstance(wtype, list):
+                    if not wtype or cfg.get("default", wtype[0]) not in wtype:
+                        problems.append("%s: bad choices for %s" % (key, name))
+                elif wtype not in VALID_WIDGET_TYPES:
+                    problems.append("%s: widget %s has unknown type %r" % (key, name, wtype))
+        if len(cls.RETURN_TYPES) != len(getattr(cls, "RETURN_NAMES", cls.RETURN_TYPES)):
+            problems.append("%s: RETURN_NAMES does not match RETURN_TYPES" % key)
+        if not callable(getattr(cls, cls.FUNCTION, None)):
+            problems.append("%s: FUNCTION %r is not a method" % (key, cls.FUNCTION))
     return problems
 
 
@@ -77,10 +106,12 @@ def main():
         if build_node(schema) is not None:
             built_count += 1
         all_problems.extend("%s: %s" % (fname, p) for p in problems)
+    all_problems.extend(check_utility_nodes())
     if all_problems:
         print("\n".join(all_problems))
         sys.exit("%d problem(s) across %d schema files" % (len(all_problems), len(files)))
-    print("OK: %d schema files, %d node classes built cleanly" % (len(files), built_count))
+    print("OK: %d schema files, %d node classes and %d utility nodes built cleanly"
+          % (len(files), built_count, len(UTILITY_NODES)))
 
 
 if __name__ == "__main__":
