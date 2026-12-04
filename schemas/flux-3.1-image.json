@@ -1,0 +1,77 @@
+{
+  "id": "flux-3.1-image",
+  "kind": "image",
+  "path": "/images/flux-3.1-image",
+  "poll_path": "/images/{id}",
+  "title": "FLUX 3.1",
+  "category": "Black Forest Labs",
+  "summary": "Generate image with FLUX 3.1",
+  "description": "Black Forest Labs FLUX 3.1 — text-to-image and image editing in one model, strong on typography and fine detail. Edit or compose from up to 10 reference images (free); local edits keep the rest of the picture unchanged. Six sizes from 1K to 4K, and optional web grounding for real places, species and named objects. Billing: per image by size — 1K = 40, 1.5K = 55, 2K = 80, 2.5K = 170, 3.5K = 265, 4K = 365 credits. Use POST /v1/cost for an exact quote.",
+  "pricing_text": "Pricing: 40 credits per generation (varies by resolution).",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "Output aspect ratio. \"auto\" (default) keeps the first reference image's shape when editing (and the untouched parts of the picture), or lets the model pick a ratio from the prompt for text-to-image.",
+        "enum": [
+          "auto",
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "5:4",
+          "4:5",
+          "2:1",
+          "1:2",
+          "21:9",
+          "9:21"
+        ],
+        "type": "string"
+      },
+      "grounding": {
+        "default": true,
+        "description": "Let the model look up real-world references on the web (landmarks, species, named objects) when the prompt needs them (default true). Set false for fully self-contained generation. Costs nothing extra.",
+        "type": "boolean"
+      },
+      "num_images": {
+        "default": 1,
+        "description": "Number of images to generate. Each image is billed at its size's price.",
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "prompt": {
+        "description": "Text description of the image to generate, or of the edit to apply to the reference images. Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "reference_images": {
+        "description": "Optional reference images (up to 10) for image editing and multi-reference composition. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Omit for text-to-image. Reference images cost nothing extra.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "size": {
+        "default": "1K",
+        "description": "Output size by approximate pixel count: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP. Sets the price: 40 / 55 / 80 / 170 / 265 / 365 credits per image. 2.5K and up are returned as JPEG, smaller sizes as PNG.",
+        "enum": [
+          "1K",
+          "1.5K",
+          "2K",
+          "2.5K",
+          "3.5K",
+          "4K"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}

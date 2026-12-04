@@ -1,6 +1,6 @@
 # comfyui-budgetpixel
 
-Official [BudgetPixel](https://budgetpixel.com) nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI): generate with 79 hosted image, video, music, sound-effect and speech models — FLUX 2, Seedream 5.0, Qwen-Image 3.0, Kling v3, Nano Banana, GPT-Image, Seedance, Wan, and more — straight from your graph, using your BudgetPixel API key. No local GPU or model downloads needed for these nodes.
+Official [BudgetPixel](https://budgetpixel.com) nodes for [ComfyUI](https://github.com/comfyanonymous/ComfyUI): generate with 80 hosted image, video, music, sound-effect and speech models — FLUX 2, Seedream 5.0, Qwen-Image 3.0, Kling v3, Nano Banana, GPT-Image, Seedance, Wan, and more — straight from your graph, using your BudgetPixel API key. No local GPU or model downloads needed for these nodes.
 
 > Status: **beta** — full API parity: 79 model nodes across image (39), video (20), music, sound effects & speech (11), upscaling (4), lip sync (3) and motion control (2), plus account and voice utilities. Everything the [BudgetPixel API](https://docs.budgetpixel.com) exposes is a node here.
 
