@@ -1,0 +1,95 @@
+{
+  "id": "riverflow-2.5-pro",
+  "kind": "image",
+  "path": "/images/riverflow-2.5-pro",
+  "poll_path": "/images/{id}",
+  "title": "Riverflow 2.5 Pro",
+  "category": "Sourceful",
+  "summary": "Generate image with Riverflow 2.5 Pro",
+  "description": "Sourceful Riverflow 2.5 Pro — a reasoning image model: it works out what your instruction asks for before it renders, then scores its own results and keeps the one that fits. Exact text on packaging, labels and posters, edits that change what you ask and keep the rest, and composition from up to 10 input images. Text-to-image and editing at 1K, 2K or 4K in 10 aspect ratios from 9:16 to 21:9, three thinking levels (low, medium, high) and transparent backgrounds. Billing: 90 credits per image at 1K, 170 at 2K, 275 at 4K at the low and medium thinking levels (high 105 / 190 / 295), plus 15 per input image (25 at high), each one, per generated image. Prompts up to 8000 characters. No seed or negative prompt.",
+  "pricing_text": "Pricing: 90 credits per generation (varies by resolution).",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "Output aspect ratio. \"auto\" (default): an edit keeps the first input image's shape, and text-to-image is 1:1.",
+        "enum": [
+          "auto",
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "5:4",
+          "4:5",
+          "21:9"
+        ],
+        "type": "string"
+      },
+      "background": {
+        "default": "opaque",
+        "description": "Output background. \"transparent\" returns a cut-out with an alpha channel (PNG, or WebP when asked), from a text prompt or from an input image (an edit cuts the subject out of it).",
+        "enum": [
+          "opaque",
+          "transparent"
+        ],
+        "type": "string"
+      },
+      "num_images": {
+        "default": 1,
+        "description": "Number of images to generate (each one is billed).",
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "output_format": {
+        "default": "png",
+        "description": "Output image format.",
+        "enum": [
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Text description of the image to generate, or of the edit to apply to the input images (2 to 8000 characters). Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "quality": {
+        "default": "medium",
+        "description": "Thinking level: how much the model reasons about your instruction and checks its results before it returns one. \"low\" and \"medium\" (default) bill the same; \"high\" thinks longest and bills 105 / 190 / 295 credits per image at 1K / 2K / 4K (input images 25 each).",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "type": "string"
+      },
+      "reference_images": {
+        "description": "Optional input images (up to 10) to edit or combine. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Omit for text-to-image. Each input image bills 15 credits (25 at the high thinking level), per generated image.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "size": {
+        "default": "1K",
+        "description": "Output size: 1K is about 1 MP (1024x1024, or 1280x720 at 16:9), 2K about 4 MP (2048x2048, or 2560x1440), 4K about 8 MP (2880x2880, or 3840x2160). Per image: 90 / 170 / 275 credits at the low and medium thinking levels, 105 / 190 / 295 at high.",
+        "enum": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
