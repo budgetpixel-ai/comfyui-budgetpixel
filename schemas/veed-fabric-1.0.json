@@ -1,0 +1,38 @@
+{
+  "id": "veed-fabric-1.0",
+  "kind": "lip-sync",
+  "path": "/lip-sync/veed-fabric-1.0",
+  "poll_path": "/lip-sync/{id}",
+  "title": "VEED Fabric 1.0",
+  "category": "Lip Sync",
+  "summary": "Lip sync with VEED Fabric 1.0",
+  "description": "VEED Fabric 1.0 — turns one image and a voice clip (speech or singing) into a talking video whose lips follow the words closely, with natural head and face motion. 480p or 720p, in the image's shape; audio up to 60 seconds. No prompt. Priced per second of the input audio, rounded UP to whole seconds, by output resolution: 104 credits/second at 480p, 195 credits/second at 720p (e.g. a 10.2s clip at 720p bills as 11s x 195 = 2145).",
+  "pricing_text": "Pricing: 104 credits per second at 480p, 195 at 720p (per second of audio, rounded up).",
+  "input": {
+    "properties": {
+      "audio": {
+        "description": "The speech or singing to lip-sync (mp3, wav or ogg, up to 60 seconds, max 10 MB). A public audio URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads.",
+        "type": "string",
+        "x-bpx-media": "audio"
+      },
+      "image": {
+        "description": "The face to animate — a portrait, a person, an illustrated character or a pet, facing the camera. A public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. jpg/png/webp.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution — sets the per-second price (480p = 104, 720p = 195 credits/second). The video keeps the image's aspect ratio.",
+        "enum": [
+          "480p",
+          "720p"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "image",
+      "audio"
+    ]
+  }
+}
