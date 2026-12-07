@@ -1,0 +1,122 @@
+{
+  "id": "happywan",
+  "kind": "video",
+  "path": "/videos/happywan",
+  "poll_path": "/videos/{id}",
+  "title": "HappyWan",
+  "category": "Alibaba",
+  "summary": "Generate video with HappyWan",
+  "description": "Alibaba HappyWan — all-in-one video generation with synchronized native sound, up to 45 seconds in one pass (24 fps). Text-to-video; image-to-video from a first frame, a last frame, or both; reference-to-video mixing up to 50 reference images, 10 reference video clips (45s combined) and 10 reference audio clips (45s combined), named in the prompt by order (\"Image 1\", \"Video 1\", \"Audio 1\"); video editing (send `video` and describe the change — the output keeps the clip's length); and video extension (`video` with `video_task: \"extend\"`: `length_seconds` of new footage after the clip's end, or before its start, returned joined to the clip). Reference media can't be combined with frames. 480p / 720p / 1080p at 65 / 130 / 260 credits per second of output, plus every second of input video (the clip you edit or extend, and each reference video) at the same rate; reference images and audio are free. Estimate exactly with POST /v1/cost.",
+  "pricing_text": "Pricing: 65 / 130 / 260 credits per second at 480p / 720p / 1080p, plus every second of input video (an edited or extended clip, reference videos) at the same rate.",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "adaptive",
+        "description": "Aspect ratio. \"adaptive\" (default) follows the frame or references, or lets the model choose for a prompt alone. An edit or extension keeps its clip's shape.",
+        "enum": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "type": "string"
+      },
+      "end_image": {
+        "description": "Optional last frame: alone (the video ends on it) or with `image` (the video moves from the first frame to this one). Same input forms as `image`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "extend_direction": {
+        "description": "With `video_task: \"extend\"`: \"after\" (default) continues the clip past its end; \"before\" makes the footage that leads into its start.",
+        "enum": [
+          "after",
+          "before"
+        ],
+        "type": "string"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Generate synchronized sound with the video (default true; no price impact).",
+        "type": "boolean"
+      },
+      "image": {
+        "description": "Optional first frame for image-to-video. Provide a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Can't be combined with reference media or `video`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "length_seconds": {
+        "default": 5,
+        "description": "Output length in seconds, any whole number from 2 to 45 (with `video_task: \"extend\"`, the new seconds). Ignored for an edit, which keeps its clip's length.",
+        "maximum": 45,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "prompt": {
+        "description": "Text description of the video, up to 25,000 characters: subjects, action, camera, dialogue (in quotes), sound. In reference mode, name the media by order: \"Image 1\", \"Video 1\", \"Audio 1\". With `video`, the change to make (edit) or what happens in the new footage (extend). Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Optional reference audio clips (up to 10; each 2-45s, 45s combined; MP3/WAV, up to 15MB each; other formats are converted), free, for voice, music or sound (\"Audio 1\" is the first). Each item is a public audio URL or an uploaded-file URL from POST /v1/uploads. Can't be combined with `image`/`end_image` or `video`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "audio"
+      },
+      "reference_images": {
+        "description": "Optional reference images (up to 50, free) for characters, objects, places or style in reference-to-video mode (\"Image 1\" is the first), or to guide an edit of `video`. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Can't be combined with `image`/`end_image`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 50,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "reference_videos": {
+        "description": "Optional reference video clips (up to 10; each 2-45s, 45s combined; MP4/MOV, up to 100MB each) for motion, camera work, characters or scenes (\"Video 1\" is the first). Each item is a public video URL or an uploaded-file URL from POST /v1/uploads. Billed per second of input, rounded to whole seconds per clip, at the output resolution's rate. Can't be combined with `image`/`end_image` or `video`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "video"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution (480p 854x480, 720p 1280x720, 1080p 1920x1080 at 16:9). Pricing varies by resolution — see `resolution_pricing` in GET /v1/models.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string"
+      },
+      "seed": {
+        "description": "Seed for reproducible generation (0-2147483647). Omit for random.",
+        "maximum": 2147483647,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "video": {
+        "description": "Optional video (MP4/MOV, 2-45s, up to 100MB) to EDIT (the default) or EXTEND (with `video_task: \"extend\"`). Edit: describe the change in `prompt`; the output keeps the clip's length and shape, so `length_seconds` and `aspect_ratio` are ignored; `reference_images` may guide it. Extend: `length_seconds` (2-45) of new footage after the clip's end (or before its start, `extend_direction: \"before\"`), returned joined to the clip; nothing else may be sent with it. Provide a public video URL or an uploaded-file URL from POST /v1/uploads. The clip's seconds are billed as input on top of the output (an edit: twice the clip's length).",
+        "type": "string",
+        "x-bpx-media": "video"
+      },
+      "video_task": {
+        "description": "What to do with `video`: \"edit\" (default) or \"extend\".",
+        "enum": [
+          "edit",
+          "extend"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
