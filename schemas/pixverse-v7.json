@@ -1,0 +1,102 @@
+{
+  "id": "pixverse-v7",
+  "kind": "video",
+  "path": "/videos/pixverse-v7",
+  "poll_path": "/videos/{id}",
+  "title": "PixVerse V7",
+  "category": "PixVerse",
+  "summary": "Generate video with PixVerse V7",
+  "description": "PixVerse V7 — PixVerse's newest video model, with generated sound, any length from 3 to 60 seconds in one pass. Text-to-video; image-to-video from a start frame (`image`; the prompt is optional, the picture sets the shape); reference-to-video mixing up to 30 reference images, 5 reference video clips (30s combined) and 5 reference audio clips (30s combined; audio needs at least one image or video), named in the prompt as @image1, @video1, @audio1 (in the order sent); and video editing (send `video` and describe the change — the output keeps the clip's length; reference images may guide it). No end frame, extension or templates; a start frame can't be combined with references. 480p / 720p / 1080p / 2K at 43 / 86 / 171 / 320 credits per second of output, plus every second of input video (each reference video, or the clip you edit; summed, then rounded up once) at the same rate; reference images and audio are free. Estimate exactly with POST /v1/cost.",
+  "pricing_text": "Pricing: 43 / 86 / 171 / 320 credits per second at 480p / 720p / 1080p / 2K, plus every second of input video (an edited clip, reference videos; summed, then rounded up once) at the same rate.",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "Aspect ratio. \"auto\" (default) follows the references or the clip; for a prompt alone it is 16:9. Ignored for image-to-video, which takes the picture's shape.",
+        "enum": [
+          "auto",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "1:1",
+          "2:3",
+          "3:2",
+          "21:9"
+        ],
+        "type": "string"
+      },
+      "generate_audio": {
+        "default": true,
+        "description": "Generate sound with the video (default true; no price impact).",
+        "type": "boolean"
+      },
+      "image": {
+        "description": "Optional start frame for image-to-video; the video takes its shape. Provide a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Can't be combined with reference media or `video`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "length_seconds": {
+        "default": 5,
+        "description": "Output length in seconds, any whole number from 3 to 60. Ignored for an edit, which keeps its clip's length.",
+        "maximum": 60,
+        "minimum": 3,
+        "type": "integer"
+      },
+      "prompt": {
+        "description": "Text description of the video, up to 5,000 characters. Required except for image-to-video. In reference mode, name the media as @image1, @video1, @audio1 (in the order sent). With `video`, the change to make (\"turn the street into a snowy evening\"). Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Optional reference audio clips (up to 5; each 3-30s, 30s combined; MP3/WAV/M4A/AAC, up to 15MB each; other formats are converted), free, for voice, music or sound (@audio1 is the first). Needs at least one reference image or video. Each item is a public audio URL or an uploaded-file URL from POST /v1/uploads. Can't be combined with `image` or `video`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-bpx-media": "audio"
+      },
+      "reference_images": {
+        "description": "Optional reference images (up to 30, free) for characters, objects, places or style (@image1 is the first), or to guide an edit of `video`. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Can't be combined with `image`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 30,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "reference_videos": {
+        "description": "Optional reference video clips (up to 5; each 3-30s, 30s combined; MP4/MOV/WebM, up to 100MB each) for motion, camera work, characters or scenes (@video1 is the first). Each item is a public video URL or an uploaded-file URL from POST /v1/uploads. Billed per second of input (the clips' lengths summed, then rounded up once) at the output resolution's rate. Can't be combined with `image` or `video`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-bpx-media": "video"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 480p, 720p, 1080p or 2k. Pricing varies by resolution — see `resolution_pricing` in GET /v1/models.",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "2k"
+        ],
+        "type": "string"
+      },
+      "seed": {
+        "description": "Seed for reproducible generation (0-2147483647). Omit for random.",
+        "maximum": 2147483647,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "video": {
+        "description": "Optional video (MP4/MOV/WebM, 3-30s, up to 100MB) to EDIT: describe the change in `prompt` (it is sent as @video1). The output keeps the clip's length (rounded to the second), so `length_seconds` is ignored; `aspect_ratio` defaults to the clip's (\"auto\"); `reference_images` may guide it. Provide a public video URL or an uploaded-file URL from POST /v1/uploads. The clip's seconds are billed as input on top of the output (an edit: about twice the clip's length).",
+        "type": "string",
+        "x-bpx-media": "video"
+      }
+    },
+    "required": []
+  }
+}
