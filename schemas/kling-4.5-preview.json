@@ -1,0 +1,59 @@
+{
+  "id": "kling-4.5-preview",
+  "kind": "video",
+  "path": "/videos/kling-4.5-preview",
+  "poll_path": "/videos/{id}",
+  "title": "Kling 4.5 Preview",
+  "category": "Kling",
+  "summary": "Generate video with Kling 4.5 Preview",
+  "description": "Kuaishou Kling 4.5 Preview, a first look at Kling 4.5: up to 45 seconds of video with sound (dialogue, music and sound effects described in the prompt) in one pass. Text-to-video, or image-to-video from a first frame (`image`) with an optional last frame (`end_image`); the frames are @image_1 and @image_2 in the prompt. 480p or 1080p at 24 fps, any whole second from 3 to 45. 65 credits per second at 480p, 260 at 1080p. No reference images or videos, no video editing and no audio input: use kling-4.0 for those.",
+  "pricing_text": "Pricing: 65 / 260 credits per second at 480p / 1080p.",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "Aspect ratio for text-to-video. A first frame sets the shape and this is ignored.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "21:9"
+        ],
+        "type": "string"
+      },
+      "end_image": {
+        "description": "Optional last frame (@image_2), used together with `image`: the video moves from the first frame to this one. Same input forms and limits as `image`; needs `image`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "image": {
+        "description": "Optional first frame (@image_1) for image-to-video: the video starts from it and takes its shape. Provide a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. JPG or PNG, at least 300px on each side, aspect ratio between 2:5 and 5:2.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "length_seconds": {
+        "default": 5,
+        "description": "Video length in seconds, any whole number from 3 to 45.",
+        "maximum": 45,
+        "minimum": 3,
+        "type": "integer"
+      },
+      "prompt": {
+        "description": "Text description of the video, including the sound you want (a line in quotes is spoken; music and sound effects can be described too). With frames, name them @image_1 (`image`) and @image_2 (`end_image`). Up to 22000 characters.",
+        "type": "string"
+      },
+      "resolution": {
+        "default": "480p",
+        "description": "Output resolution, 480p or 1080p. Sets the price per second: see `resolution_pricing` in GET /v1/models.",
+        "enum": [
+          "480p",
+          "1080p"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
