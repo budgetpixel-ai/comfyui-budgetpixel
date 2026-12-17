@@ -1,0 +1,93 @@
+{
+  "id": "muse-video-2",
+  "kind": "video",
+  "path": "/videos/muse-video-2",
+  "poll_path": "/videos/{id}",
+  "title": "Muse Video 2",
+  "category": "Meta",
+  "summary": "Generate video with Muse Video 2",
+  "description": "Meta Muse Video 2: 4 to 30 seconds of 720p video at 24 fps with sound (dialogue, music and effects from the prompt) in one pass. Text-to-video; a start frame (`image`) and an optional end frame (`end_image`); up to 20 pictures in all as references (`reference_images`, named @Image1.. in the prompt, then the frames); up to 5 reference videos (`reference_videos`, @Video1..; each at least 4 s, 30 s in all) to edit, restyle or borrow motion from; up to 5 reference audio clips (`reference_audios`, @Audio1..); or extend a clip (`video`): the new seconds are joined to it. Ratios 16:9, 9:16, 4:3, 3:4, 1:1 and 21:9 (auto follows the frame or clip). 105 credits per second of output, plus 105 per second of input video (each clip rounded up); reference images and audio are free.",
+  "pricing_text": "Pricing: 105 credits per second at 720p, plus every second of input video (reference videos, a clip to extend; each clip rounded up) at the same rate.",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "Aspect ratio. \"auto\" (default) takes the ratio nearest the start frame, else the first reference video, else the clip to extend; for a prompt alone it is 16:9.",
+        "enum": [
+          "auto",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "1:1",
+          "21:9"
+        ],
+        "type": "string"
+      },
+      "end_image": {
+        "description": "Optional end frame, used together with `image`: the video ends on it. Same input forms as `image`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "image": {
+        "description": "Optional start frame: the video opens on it (it is sent as the picture after `reference_images`, and the prompt is told so). With `aspect_ratio` auto, the video takes the ratio nearest its shape. Provide a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Can't be combined with `video`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "length_seconds": {
+        "default": 5,
+        "description": "Output length in seconds, any whole number from 4 to 30 (with `video`, the new seconds).",
+        "maximum": 30,
+        "minimum": 4,
+        "type": "integer"
+      },
+      "prompt": {
+        "description": "Text description of the video, including the sound you want (a line in quotes is spoken; music and sound effects can be described too). Name the inputs as @Image1.. (reference images in the order sent, then `image`, then `end_image`), @Video1.. and @Audio1.. (any case). To restyle a reference video, say so plainly (\"Restyle @Video1 as claymation, do not continue it\"). Up to 10000 characters. Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Optional reference audio clips (up to 5; each 2-30s, 30s combined; MP3/WAV, up to 15MB each; other formats are converted), free, for voice, music or sound, named @Audio1.. in the prompt. Each item is a public audio URL or an uploaded-file URL from POST /v1/uploads. Can't be combined with `video`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-bpx-media": "audio"
+      },
+      "reference_images": {
+        "description": "Optional reference images (free) for characters, objects, places or style, named @Image1.. in the prompt. Up to 20 pictures in all, frames included. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "reference_videos": {
+        "description": "Optional reference video clips (up to 5; each 4-30s, 30s combined; MP4/MOV/WebM, up to 100MB each), named @Video1.. in the prompt: a clip to edit or restyle, or motion, camera work and characters to follow. Each item is a public video URL or an uploaded-file URL from POST /v1/uploads. Billed per second of input on top of the output, each clip rounded up. Can't be combined with `video`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array",
+        "x-bpx-media": "video"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 720p only (1280x720 at 16:9, 1680x720 at 21:9).",
+        "enum": [
+          "720p"
+        ],
+        "type": "string"
+      },
+      "video": {
+        "description": "Optional video (MP4/MOV/WebM, 4-30s, up to 100MB) to EXTEND: `length_seconds` (4-30) of new footage continuing from its last frame, returned joined to the clip. Describe what happens next in `prompt` (start it with \"Hard cut to ...\" for a cut). With `aspect_ratio` auto the clip's ratio is kept (the nearest of the six). `reference_images` may go with it; frames, reference videos and reference audio can't. The clip's seconds are billed as input on top of the new seconds. Provide a public video URL or an uploaded-file URL from POST /v1/uploads.",
+        "type": "string",
+        "x-bpx-media": "video"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
