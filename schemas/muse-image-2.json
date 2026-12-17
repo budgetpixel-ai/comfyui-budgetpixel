@@ -1,0 +1,76 @@
+{
+  "id": "muse-image-2",
+  "kind": "image",
+  "path": "/images/muse-image-2",
+  "poll_path": "/images/{id}",
+  "title": "Muse Image 2",
+  "category": "Meta",
+  "summary": "Generate image with Muse Image 2",
+  "description": "Meta Muse Image 2 — Meta's newest image model: clean, readable lettering, and people and products that stay recognizable when you edit or combine up to 10 input images (refer to them in the prompt in order as @Image1, @Image2 …). Text-to-image and editing at 1K (about 1 MP) or 2K (about 4 MP) in 11 aspect ratios from 21:9 to 9:21, each rendered at an exact size; \"auto\" keeps an edit's first input image's shape. Billing: a flat 13 credits per image at either size, with any number of input images. No seed, negative prompt or web search.",
+  "pricing_text": "Pricing: 13 credits per generation.",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "auto",
+        "description": "Output aspect ratio, rendered at an exact size (at 2K: 2048x2048 for 1:1, 2736x1536 for 16:9, 3136x1344 for 21:9; at 1K about a quarter of the pixels). \"auto\" (default): text-to-image is 1:1, and an edit keeps its first input image's exact shape.",
+        "enum": [
+          "auto",
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "21:9",
+          "9:21",
+          "5:4",
+          "4:5"
+        ],
+        "type": "string"
+      },
+      "num_images": {
+        "default": 1,
+        "description": "Number of images to generate, all made in one request. Each image returned is billed; one the model's safety check withholds is not.",
+        "maximum": 4,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "output_format": {
+        "default": "webp",
+        "description": "Output image format: webp (default; full size and visually lossless, about a fifth of the PNG's file size), png or jpeg.",
+        "enum": [
+          "webp",
+          "png",
+          "jpeg"
+        ],
+        "type": "string"
+      },
+      "prompt": {
+        "description": "Text description of the image to generate, or of the edit to make with the input images. Refer to the input images in order as @Image1, @Image2 … (each mention counts toward the model's 10 pictures, as does each input no tag names). Put words that should appear in the image in quotes. Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "reference_images": {
+        "description": "Optional input images (up to 10) to edit or combine; @mentioned characters count toward the 10. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Omit for text-to-image. Input images cost nothing extra.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "size": {
+        "default": "2K",
+        "description": "Output size: 1K is about 1 MP (1024x1024 at 1:1, 1376x768 at 16:9), 2K about 4 MP (2048x2048, 2736x1536). Both bill 13 credits per image.",
+        "enum": [
+          "1K",
+          "2K"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
