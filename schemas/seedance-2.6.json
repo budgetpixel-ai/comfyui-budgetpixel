@@ -1,0 +1,93 @@
+{
+  "id": "seedance-2.6",
+  "kind": "video",
+  "path": "/videos/seedance-2.6",
+  "poll_path": "/videos/{id}",
+  "title": "SeeDance 2.6",
+  "category": "ByteDance (SeeDance)",
+  "summary": "Generate video with SeeDance 2.6",
+  "description": "ByteDance SeeDance 2.6, the newest SeeDance. ByteDance says that, against SeeDance 2.5, it renders fast-paced action more convincingly, produces more polished visuals and follows prompts more precisely. Up to 30 seconds with sound in one take, with speech in 11 languages. The same modes in one model: text-to-video; image-to-video (start + optional end frame); and reference-to-video mixing up to 30 reference images (free), up to 10 reference video clips (2-30s each, 30s combined — billed per second of INPUT, see POST /v1/cost) and up to 10 reference audio clips (2-30s each, 30s combined, free; audio-only input is supported). Video editing and extension are reference-video modes — no separate edit endpoint. Reference media can't be combined with start/end frames. 720p, 1080p or 4K (no 480p), any duration 4-30 seconds. Billed per second of output: 335 credits at 720p, 825 at 1080p, 1330 at 4K; reference-video input adds 200, 495 and 820 per second. No draft mode (seedance-2.5 has it). 1080p and 4K output is H.265 (HEVC) 10-bit; 720p is H.264. A browser without a hardware HEVC decoder shows H.265 as a black frame with audio — the job status reports the codec in `video_codec`.",
+  "pricing_text": "Pricing: 335 / 825 / 1330 credits per second at 720p / 1080p / 4K, plus 200 / 495 / 820 per second of reference-video input (by the output resolution; the clips' total, rounded up). Reference images and audio are free.",
+  "input": {
+    "properties": {
+      "aspect_ratio": {
+        "default": "16:9",
+        "description": "Output aspect ratio for text-to-video and reference-to-video. Ignored with a start frame (`image`): the video keeps the frame's shape. With `reference_videos`, a ratio you send sets the output's shape; leave it out and the model picks one (adaptive). A job the model reads as an edit or an extension of a reference clip keeps that clip's shape instead.",
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "type": "string"
+      },
+      "end_image": {
+        "description": "Optional end frame, used together with `image` (the start frame) to interpolate the video between the two frames. Same input forms as `image`.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "generate_audio": {
+        "description": "Generate audio with the video (on unless set to false; no price impact).",
+        "type": "boolean"
+      },
+      "image": {
+        "description": "Optional start frame for image-to-video. Provide a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Omit for text-to-video. Can't be combined with reference media.",
+        "type": "string",
+        "x-bpx-media": "image"
+      },
+      "length_seconds": {
+        "default": 5,
+        "description": "Output video length in seconds (4-30).",
+        "maximum": 30,
+        "minimum": 4,
+        "type": "integer"
+      },
+      "prompt": {
+        "description": "Text description of the video, including the sound and any dialogue you want. With reference videos, say what to do with them: edit or extend a clip, or take its motion or camera work. Write `@handle` to cast a character: a BudgetPixel AI influencer or one of your own ([`GET /v1/characters`](/api-reference/characters/list-characters-you-can-cast)).",
+        "type": "string"
+      },
+      "reference_audios": {
+        "description": "Optional reference audio clips (up to 10; each 2-30s, 30s combined; WAV/MP3) that guide sound/voice. Audio-only input is supported. Each item is a public audio URL or an uploaded-file URL from POST /v1/uploads. Free — no input billing. Can't be combined with `image`/`end_image`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "audio"
+      },
+      "reference_images": {
+        "description": "Optional reference images (up to 30, free) that guide identity/style in reference-to-video mode. Each item is a public image URL, a data URI, raw base64, or an uploaded-file URL from POST /v1/uploads. Can't be combined with `image`/`end_image`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 30,
+        "type": "array",
+        "x-bpx-media": "image"
+      },
+      "reference_videos": {
+        "description": "Optional reference video clips (up to 10; each 2-30s — a clip the prompt edits 4-30s — 30s combined; MP4/MOV, ≤50MB each) for editing, extension, and motion/identity guidance. Each item is a public video URL or an uploaded-file URL from POST /v1/uploads (videos are passed by URL, not inlined). Billed on the INPUT duration (the clips' total, rounded up), by the output resolution: 200/sec at 720p, 495/sec at 1080p, 820/sec at 4k, in addition to the output — estimate via POST /v1/cost. Can't be combined with `image`/`end_image`.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array",
+        "x-bpx-media": "video"
+      },
+      "resolution": {
+        "default": "720p",
+        "description": "Output resolution: 720p, 1080p or 4k (no 480p: seedance-2.5 and seedance-2.5-flash have it). 4k is 3840x2160 at 16:9 (2160x3840 at 9:16, 2880x2880 square). Pricing varies by resolution — see `resolution_pricing` in GET /v1/models. 1080p and 4K output is H.265 (HEVC) 10-bit; 720p is H.264.",
+        "enum": [
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  }
+}
