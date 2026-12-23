@@ -1,2 +1,2 @@
 # Keep in sync with pyproject.toml `version` when releasing.
-VERSION = "0.1.25"
+VERSION = "0.1.26"

@@ -29,7 +29,8 @@
         "x-bpx-media": "image"
       },
       "generate_audio": {
-        "description": "Generate audio with the video (on unless set to false; no price impact).",
+        "default": true,
+        "description": "Generate audio with the video (default true; no price impact).",
         "type": "boolean"
       },
       "image": {
