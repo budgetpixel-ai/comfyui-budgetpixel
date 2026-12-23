@@ -37,7 +37,8 @@
         "type": "string"
       },
       "generate_audio": {
-        "description": "Generate audio with the video (no price impact).",
+        "default": true,
+        "description": "Generate audio with the video (default true; no price impact).",
         "type": "boolean"
       },
       "image": {
