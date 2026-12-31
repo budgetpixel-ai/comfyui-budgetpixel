@@ -78,7 +78,7 @@
       },
       "resolution": {
         "default": "720p",
-        "description": "Output resolution, 480p or 720p (no 1080p: seedance-2.5 has it). Pricing varies by resolution — see `resolution_pricing` in GET /v1/models.",
+        "description": "Output resolution, 480p or 720p (no 1080p: seedance-2.6-flash and seedance-2.5 have it). Pricing varies by resolution — see `resolution_pricing` in GET /v1/models.",
         "enum": [
           "480p",
           "720p"
